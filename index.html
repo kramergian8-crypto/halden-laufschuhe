@@ -299,6 +299,7 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
 .choice.on{border-color:var(--blue);background:#eef2ff;box-shadow:0 0 0 1px var(--blue)}
 .field{width:100%;font:inherit;font-size:18px;padding:17px 20px;border:1.5px solid var(--line);border-radius:16px;outline:0}
 .field:focus{border-color:var(--blue)}
+.pair{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}@media(max-width:560px){.pair{grid-template-columns:1fr}}
 .consent{display:flex;gap:12px;margin-top:18px;font-size:14px;color:var(--muted);align-items:flex-start}
 .consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:12px}
@@ -636,22 +637,21 @@ const Q=[
  {k:'gewicht',t:'Wie schwer bist du?',h:'Hilft bei der Wahl der Dämpfung.',l:'Gewicht',o:['Unter 60 kg','60–75 kg','75–90 kg','Über 90 kg','Keine Angabe']},
  {k:'fuss',t:'Wie rollt dein Fuss ab?',l:'Abrollverhalten',o:['Neutral','Knickt nach innen','Knickt nach aussen','Weiss ich nicht']},
  {k:'groesse',t:'Welche Schuhgrösse hast du?',l:'Grösse (EU)',o:['Unter 42','42–43','44–45','46–47','48 und grösser']},
- {k:'email',t:'Wohin dürfen wir die Beratung schicken?',h:'Nur deine E-Mail-Adresse, kein Name nötig.',l:'E-Mail',mail:true}
+ {k:'email',t:'Wie erreichen wir dich?',h:'Deine E-Mail-Adresse und, wenn du magst, dein Name.',l:'E-Mail',mail:true}
 ];
-// Automatischer Versand über EmailJS (siehe VERSAND.md). Solange ein Wert leer ist, wird das E-Mail-Programm geöffnet.
-const EMAILJS={serviceId:'',templateId:'',publicKey:''};
-const autoSend=()=>Object.values(EMAILJS).every(Boolean);
 let step=0,A={},sendState='';
-async function sendMail(){
+async function sendForm(){
   const answers=A;sendState='busy';renderResult();
+  const data={_subject:'Neue Schuhberatung',_template:'table',_captcha:'false',_cc:answers.email,email:answers.email,Name:answers.name||'–'};
+  Q.filter(q=>!q.mail).forEach(q=>data[q.l]=answers[q.k]);
+  data['Empfohlener Schuh']='Halden Volt Max';
+  let state='error';
   try{
-    const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({service_id:EMAILJS.serviceId,template_id:EMAILJS.templateId,user_id:EMAILJS.publicKey,
-        template_params:{kunde_email:answers.email,nachricht:mailText()}})});
-    if(!r.ok)throw new Error(r.status);
-    if(answers!==A)return;
-    sendState='ok';
-  }catch(err){if(answers!==A)return;sendState='error'}
+    const r=await fetch('https://formsubmit.co/ajax/'+BERATUNG_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    if(r.ok&&String((await r.json()).success)==='true')state='ok';
+  }catch(err){}
+  if(answers!==A)return;
+  sendState=state;
   if(location.hash==='#umfrage')renderResult();
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -663,18 +663,15 @@ function renderStep(){
     <div class="stepno">Frage ${step+1} von ${Q.length}</div>
     <div class="qstep"><h2>${q.t}</h2><p class="hint">${q.h||''}</p>
     ${q.o?`<div class="choices">${q.o.map(o=>`<button type="button" class="choice ${v===o?'on':''}">${o}</button>`).join('')}</div>`
-      :`<input class="field" id="qin" type="${q.mail?'email':'text'}" maxlength="120" value="${esc(v)}" placeholder="${q.mail?'du@beispiel.ch':q.ph}">`}
-    ${q.mail?`<label class="consent"><input type="checkbox" id="ok"><span>Ich bin einverstanden, dass meine Antworten und meine E-Mail-Adresse für die persönliche Beratung verwendet werden${autoSend()?' und der Versand über den Dienst EmailJS läuft':''}.</span></label>`:''}
+      :q.mail?`<div class="pair"><input class="field" id="qname" type="text" maxlength="60" autocomplete="name" value="${esc(A.name||'')}" placeholder="Name (freiwillig)" aria-label="Name"><input class="field" id="qin" type="email" maxlength="120" autocomplete="email" value="${esc(v)}" placeholder="du@beispiel.ch" aria-label="E-Mail-Adresse"></div>`
+      :`<input class="field" id="qin" type="text" maxlength="120" value="${esc(v)}" placeholder="${q.ph}">`}
+    ${q.mail?`<label class="consent"><input type="checkbox" id="ok"><span>Ich bin einverstanden, dass meine Antworten und meine E-Mail-Adresse für die persönliche Beratung verwendet und über den Formulardienst FormSubmit übermittelt werden.</span></label>`:''}
     <div class="err" id="qerr"></div></div>
     <div class="qnav">${step?'<button type="button" class="back" id="qback">← Zurück</button>':'<a class="back" href="#top">← Zum Shop</a>'}
-    <button class="btn dark">${last?'Schuh anzeigen →':'Weiter →'}</button></div>
+    <button class="btn dark">${last?'Abschicken':'Weiter →'}</button></div>
   </form></div>`;
   if(!q.o)$('#qin').focus({preventScroll:true});
 }
-function mailText(){
-  return 'Meine Schuhumfrage\n\n'+Q.map(q=>q.l+': '+A[q.k]).join('\n')+'\n\nEmpfohlener Schuh: Halden Volt Max\n\nIch wünsche eine persönliche Kundenberatung.';
-}
-const mailLink=()=>'mailto:'+encodeURIComponent(A.email).replace('%40','@')+'?cc='+BERATUNG_EMAIL+'&subject='+encodeURIComponent('Meine Schuhberatung: Volt Max')+'&body='+encodeURIComponent(mailText().replace(/\n/g,'\r\n'));
 function renderResult(){
   const hints=[];
   if(A.wo==='Trail und Berge')hints.push('Der Volt Max ist für Strasse und Park gemacht, nicht für Trails.');
@@ -683,10 +680,9 @@ function renderResult(){
     <div class="stepno">Fertig</div><h2>Dein Schuh</h2>
     <div class="match"><div>${img(FOTO.voltmax,'Halden Volt Max',500)}</div><div><small>Halden</small><h3>Volt Max</h3><p>CHF 179</p><a class="btn dark" href="#voltmax" style="padding:11px 20px;font-size:14px">Schuh ansehen</a></div></div>
     ${hints.length?`<div class="note">${hints.join('<br>')}</div>`:''}
-    ${sendState==='busy'?'<p class="hint">Deine Beratungsanfrage wird gesendet …</p>'
-     :sendState==='ok'?`<p class="hint">✓ Gesendet an <b>${esc(A.email)}</b> und an die Beratung. Schau auch im Spam-Ordner nach.</p><div class="actions"><button class="back" id="again">Nochmal starten</button></div>`
-     :`<p class="hint">${sendState==='error'?'<b>Der automatische Versand hat nicht geklappt.</b> ':''}Öffne dein E-Mail-Programm mit der fertigen Nachricht an <b>${esc(A.email)}</b> und an die Beratung, und <b>klicke dort auf «Senden».</b></p>
-    <div class="actions"><a class="btn volt" id="mailBtn" href="${esc(mailLink())}">E-Mail öffnen</a><button class="btn" style="border:1.5px solid var(--line)" id="copyBtn">Text kopieren</button><button class="back" id="again">Nochmal starten</button></div>`}
+    ${sendState==='busy'?'<p class="hint">Wird abgeschickt …</p>'
+     :sendState==='ok'?'<p class="hint"><b>✓ Abgeschickt.</b> Danke, wir melden uns mit deiner persönlichen Beratung.</p><div class="actions"><button class="back" id="again">Nochmal starten</button></div>'
+     :'<p class="hint"><b>Das Abschicken hat nicht geklappt.</b> Deine Antworten sind noch da.</p><div class="actions"><button class="btn volt" id="retry">Nochmal abschicken</button></div>'}
   </div></div>`;
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -695,17 +691,18 @@ $('#quiz').addEventListener('click',e=>{
   if(c){A[Q[step].k]=c.textContent;$$('.choice').forEach(x=>x.classList.toggle('on',x===c));$('#qerr').textContent='';return}
   if(e.target.closest('#qback')){step--;renderStep()}
   if(e.target.closest('#again')){step=0;A={};renderStep()}
-  if(e.target.closest('#copyBtn'))navigator.clipboard.writeText('An: '+A.email+', '+BERATUNG_EMAIL+'\n\n'+mailText()).then(()=>toast('Text kopiert'),()=>toast('Kopieren nicht möglich'));
+  if(e.target.closest('#retry'))sendForm();
 });
 $('#quiz').addEventListener('submit',e=>{
   e.preventDefault();
   const q=Q[step];
   if(!q.o)A[q.k]=$('#qin').value.trim();
+  if(q.mail)A.name=$('#qname').value.trim();
   if(!A[q.k]){$('#qerr').textContent=q.o?'Bitte wähle eine Antwort.':'Bitte fülle das Feld aus.';return}
   if(q.mail){
     if(!okMail(A.email)){$('#qerr').textContent='Bitte gib eine gültige E-Mail-Adresse ein.';return}
     if(!$('#ok').checked){$('#qerr').textContent='Bitte bestätige noch dein Einverständnis.';return}
-    if(autoSend())sendMail();else{sendState='';renderResult();location.href=mailLink()}
+    sendForm();
     return;
   }
   step++;renderStep();
