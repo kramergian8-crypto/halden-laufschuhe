@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HALDEN – Laufschuhe für jeden Schritt</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0c1930; --ink2:#1d2e4d; --paper:#f6f4ef; --white:#fff;
@@ -336,19 +334,66 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
 .tech .tph{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block;margin-bottom:20px}
 .teaser{background:linear-gradient(rgba(12,25,48,.72),rgba(12,25,48,.82)),url(https://images.pexels.com/photos/3763869/pexels-photo-3763869.jpeg?auto=compress&cs=tinysrgb&w=1600) center/cover}
 .fsmall{font-size:12px}
+
+:root{--ink:#111;--paper:#f4f4f2;--blue:#111;--volt:#111;--coral:#b3261e;--line:#ddd;--muted:#666;--r:0px}
+*{animation:none!important}
+body,h1,h2,h3,.display,.logo,.tile h3,.card h3,.item h4,.empty b,.specs b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3{text-transform:none;letter-spacing:-.01em;line-height:1.1;font-weight:700}
+.announce{height:auto;font-weight:400}
+header{background:#fff;backdrop-filter:none}
+.logo{font-size:22px;letter-spacing:.14em;font-weight:700}
+nav a,nav a:hover{border-radius:0;background:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.tools{margin-left:auto}
+.btn,.chip,.filters select,.opt,.quick,.pill,.size,.field,.choice,.qty,.toast,.toast::before{border-radius:0}
+.btn{font-weight:600;padding:15px 28px}
+.btn:hover{transform:none;box-shadow:none}
+.btn.dark:hover{background:#333}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;background:#f4f4f2;color:var(--ink);min-height:0;padding:0;align-items:stretch}
+.hero::before{display:none}
+.hero .hero-card{display:block;background:none;border-radius:0;padding:0;box-shadow:none}
+.hero .hero-card img.photo{width:100%;height:600px;aspect-ratio:auto;object-fit:cover;border-radius:0}
+.hero-text{align-self:center;padding:48px}
+.hero h1{font-size:clamp(34px,3.6vw,52px);margin-bottom:18px}
+.hero p{font-size:18px;margin-bottom:28px;opacity:1}
+.link{display:inline-block;margin-left:20px;text-decoration:underline;text-underline-offset:4px}
+section{padding:56px 0}
+.shop{background:#fff}
+.sec-head{margin-bottom:24px}.sec-head h2{font-size:28px}
+.tiles{gap:8px}.tile{border-radius:0;aspect-ratio:4/5;padding:20px}
+.tile:hover{transform:none}.tile h3{font-size:22px}.tile small span+span{display:none}
+.tile::after{background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.tile h3{order:2}.tile small{order:3}.tile{justify-content:flex-end;gap:4px}
+.chip{border:1px solid var(--line);font-weight:500}
+.grid{gap:32px 8px}
+.card{border-radius:0;background:none}.card:hover{transform:none;box-shadow:none}
+.card .info{padding:12px 0!important}.card h3{font-size:16px;font-weight:600;margin:2px 0 4px}
+.card .cat{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}
+.price{font-weight:500}
+.pill,.pill.new,.pill.sale{background:#fff;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.fav{background:#fff;border-radius:0}.fav:hover{transform:none}
+.card .quick{display:none}
+.card .img,.item .thumb{background:#f4f4f2!important}
+.modal,.qbox,.match,.stage,.thumbs button,.note,.match img.photo,.m-img,.item .thumb,.details dl{border-radius:0}
+.qbox{box-shadow:none;border:1px solid var(--line)}
+#quiz{background:#fff}
+.qbox h2{font-size:30px}
+.progress{height:2px;border-radius:0}.progress i{background:var(--ink)}
+.choice.on{border-color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--ink)}
+.field:focus{border-color:var(--ink)}
+.buy h1{font-size:34px}
+.x,.x:hover{transform:none;border-radius:0;box-shadow:none}
+footer{padding:32px 0}.fbottom{border:0;padding:0;opacity:.75}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .hero-card img.photo{height:340px}.hero-text{padding:28px 18px}}
 </style>
 </head>
 <body>
 
-<div class="announce" id="ann">
-  <span class="on">Gratis Versand ab <b>CHF 120</b> · 60 Tage Probelaufen</span>
-  <span>Neu: <b>Cirro 5</b> – leichter, weicher, schneller</span>
-  <span>Winter-Sale bis zu <b>–30 %</b> auf ausgewählte Modelle</span>
-</div>
+<div class="announce">Demo-Shop. Es wird nichts verkauft.</div>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#"><i></i>HALDEN</a>
+    <a class="logo" href="#">HALDEN</a>
     <nav>
       <a href="#shop" data-f="all">Neuheiten</a>
       <a href="#shop" data-f="Strasse">Strasse</a>
@@ -358,9 +403,7 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
       <a href="#shop" class="sale" data-f="sale">Sale</a>
     </nav>
     <div class="tools">
-      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Suche Schuhe…</div>
-      <button class="icon" aria-label="Konto"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
-      <button class="icon" id="favBtn" aria-label="Favoriten"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg><span class="badge" id="favN">0</span></button>
+                  <button class="icon" id="favBtn" aria-label="Favoriten"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg><span class="badge" id="favN">0</span></button>
       <button class="icon" id="cartBtn" aria-label="Warenkorb"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartN">0</span></button>
     </div>
   </div>
@@ -370,31 +413,26 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
 <main id="quiz"></main>
 
 <div class="hero">
-  <div class="big">RUN</div>
-  <div class="wrap hero-in">
-    <div>
-      <div class="tag">Persönliche Schuhberatung · 2 Minuten</div>
-      <h1>Finde<br>deinen <em>Schuh.</em></h1>
-      <p>Beantworte ein paar Fragen zu dir und deinem Laufen. Danach bekommst du deinen Schuh und eine persönliche Beratung per E-Mail.</p>
-      <a class="btn volt" href="#umfrage">Umfrage starten →</a>
-      <a class="btn ghost" href="#voltmax">Volt Max ansehen</a>
-    </div>
-    <a class="hero-card" href="#voltmax" id="heroCard"><span>Halden Volt Max</span></a>
+  <a class="hero-card" href="#voltmax" id="heroCard" aria-label="Halden Volt Max ansehen"></a>
+  <div class="hero-text">
+    <h1>Welcher Laufschuh passt zu dir?</h1>
+    <p>Zehn kurze Fragen. Danach beraten wir dich persönlich.</p>
+    <a class="btn dark" href="#umfrage">Zur Beratung</a>
+    <a class="link" href="#voltmax">Volt Max ansehen</a>
   </div>
 </div>
 
-<div class="marquee"><div id="mq"></div></div>
 
 <section>
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Wohin<br>führt dich's?</h2><p>Vier Untergründe, vier Charaktere. Such dir deine Welt aus – wir kümmern uns um den Rest.</p></div>
-    <div class="tiles reveal" id="tiles"></div>
+    <div class="sec-head"><h2>Wo läufst du?</h2></div>
+    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
 <section class="shop" id="shop">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Alle Laufschuhe</h2><p>Getestet auf über 2 Millionen Kilometern. Jetzt mit 60 Tagen Rückgaberecht.</p></div>
+    <div class="sec-head"><h2>Laufschuhe</h2></div>
     <div class="filters" id="filters">
       <button class="chip on" data-f="all">Alle</button>
       <button class="chip" data-f="Strasse">Strasse</button>
@@ -402,65 +440,14 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
       <button class="chip" data-f="Wettkampf">Wettkampf</button>
       <button class="chip" data-f="Komfort">Komfort</button>
       <button class="chip" data-f="sale">Sale</button>
-      <select id="sort"><option value="">Sortieren</option><option value="a">Preis aufsteigend</option><option value="d">Preis absteigend</option><option value="r">Beste Bewertung</option></select>
+      <select id="sort"><option value="">Sortieren</option><option value="a">Preis aufsteigend</option><option value="d">Preis absteigend</option></select>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section id="finder">
-  <div class="wrap">
-    <div class="teaser reveal">
-      <h2>Welcher Schuh passt zu dir?</h2>
-      <p>Ein paar kurze Fragen, deine E-Mail-Adresse, fertig. Wir melden uns mit einer persönlichen Beratung.</p>
-      <a class="btn volt" href="#umfrage">Umfrage starten →</a>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Gebaut,<br>um zu tragen.</h2></div>
-    <div class="tech reveal">
-      <div><img class="tph" src="https://images.pexels.com/photos/8454901/pexels-photo-8454901.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Laufsohle" loading="lazy"><b>+20%</b><h3>Voltfoam Zwischensohle</h3><p>Leichter Schaum mit hohem Energierücksprung – für Beine, die auch nach 30 km noch lachen.</p></div>
-      <div><img class="tph" src="https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Gestricktes Obermaterial" loading="lazy"><b>3D</b><h3>Gestrickter Obermaterial</h3><p>Nahtlos, atmungsaktiv und genau da dehnbar, wo dein Fuss es braucht.</p></div>
-      <div><img class="tph" src="https://images.pexels.com/photos/8456074/pexels-photo-8456074.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Schnürsenkel binden" loading="lazy"><b>60</b><h3>Tage Probelaufen</h3><p>Passt nicht? Schick sie zurück. Auch nach hundert Kilometern. Wirklich.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="story reveal">
-      <div class="art" id="storyArt"></div>
-      <div class="txt">
-        <h2>Der Vanta Carbon ist da.</h2>
-        <p>Carbonplatte, 189 g, entwickelt mit Läuferinnen und Läufern, die jede Sekunde zählen. Für deine nächste Bestzeit.</p>
-        <a class="btn dark" href="#" data-open="vanta">Jetzt ansehen →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="news">
-  <div class="wrap reveal">
-    <h2>Bleib in<br>Bewegung.</h2>
-    <p>10 % Rabatt auf deine erste Bestellung – plus Laufplan und Neuheiten vor allen anderen.</p>
-    <form onsubmit="event.preventDefault();toast('Demo: Es wird nichts gespeichert oder verschickt.');this.reset()"><input type="email" placeholder="Deine E-Mail-Adresse" required><button class="btn dark">Anmelden</button></form>
-  </div>
-</div>
-
 <footer>
-  <div class="wrap">
-    <div class="fgrid">
-      <div><a class="logo" href="#" style="color:#fff"><i></i>HALDEN</a><p style="opacity:.6;margin-top:16px;max-width:260px;font-size:14px">Ein fiktiver Demo-Shop. Gebaut für Erlebnis und Design – nicht zum Einkaufen.</p></div>
-      <div><h4>Shop</h4><ul><li>Neuheiten</li><li>Strasse</li><li>Trail</li><li>Wettkampf</li><li>Sale</li></ul></div>
-      <div><h4>Hilfe</h4><ul><li>Grössenberatung</li><li>Versand</li><li>Rückgabe</li><li>Kontakt</li></ul></div>
-      <div><h4>Halden</h4><ul><li>Über uns</li><li>Nachhaltigkeit</li><li>Karriere</li><li>Presse</li></ul></div>
-      <div><h4>Community</h4><ul><li>Laufgruppen</li><li>Events</li><li>Instagram</li><li>Strava</li></ul></div>
-    </div>
-    <div class="fbottom"><span>© 2026 HALDEN · erfundene Demo-Marke</span><span>Fotos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></span></div>
-  </div>
+  <div class="wrap fbottom"><span>HALDEN ist eine erfundene Marke für eine Design-Demo.</span><span>Fotos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></span></div>
 </footer>
 
 <div class="overlay" id="ov"></div>
@@ -508,8 +495,6 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* ---------- Hero / Tiles / Story ---------- */
 $('#heroCard').insertAdjacentHTML('afterbegin',img(FOTO.voltmax,'Halden Volt Max',1000,780));
-$('#storyArt').innerHTML=img(2526878,'Läuferfeld auf der Strasse',900,800);
-$('#mq').innerHTML=Array(2).fill('<span>Gratis Versand</span><span>60 Tage Probelaufen</span><span>Neu: Cirro 5</span><span>Klimaneutral geliefert</span><span>Laufen ist für alle</span>').join('');
 const tiles=[['Strasse','t1','Asphalt & Alltag',3763869],['Trail','t2','Wald & Berg',8858124],['Wettkampf','t3','Tempo & Bestzeit',12659352],['Komfort','t4','Lang & weich',4429104]];
 $('#tiles').innerHTML=tiles.map(t=>`<div class="tile ${t[1]}" data-f="${t[0]}"><h3>${t[0]}</h3>${img(t[3],t[0],600,800)}<small><span>${t[2]}</span><span>→</span></small></div>`).join('');
 
@@ -524,7 +509,7 @@ function renderGrid(){
   if(s==='d')list.sort((a,b)=>b.price-a.price);
   if(s==='r')list.sort((a,b)=>b.r-a.r);
   $('#grid').innerHTML=list.map((p,i)=>`
-  <div class="card" style="--bg:${p.bg};animation-delay:${i*60}ms" data-id="${p.id}">
+  <div class="card" style="--bg:${p.bg};" data-id="${p.id}">
     ${p.tag?`<span class="pill new">Neu</span>`:p.old?`<span class="pill sale">–${Math.round((1-p.price/p.old)*100)} %</span>`:''}
     <button class="fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></button>
     <div class="img">${pic(p)}</div>
@@ -532,7 +517,7 @@ function renderGrid(){
     <div class="info"><div class="cat">${p.brand?p.brand+' · ':''}${p.cat}</div><h3>${p.name}</h3>
       
       <div class="price"><span class="now ${p.old?'sale':''}">${money(p.price)}</span>${p.old?`<s>${money(p.old)}</s>`:''}</div>
-      <div class="stars">${p.n?`${stars(p.r)} (${p.n.toLocaleString('de-CH')})`:'Noch keine Bewertungen'}</div></div>
+      </div>
   </div>`).join('');
 }
 renderGrid();
@@ -600,12 +585,12 @@ function renderPdp(){
       <h5>Grösse: <span id="szName">${size}</span></h5>
       <div class="sizes" id="pSizes">${euSizes.map(x=>`<button class="size ${x===size?'on':''}" data-s="${x}">${x}</button>`).join('')}</div>
       <button class="btn dark add" id="pAdd" style="margin-top:24px">In den Warenkorb</button>
-      <a class="btn add" style="border:1.5px solid var(--ink)" href="#umfrage">Unsicher? Zur Schuhberatung</a>
+      <a class="btn add" style="border:1.5px solid var(--ink)" href="#umfrage">Beratung starten</a>
       <div class="fine">Erfundenes Produkt in einem Demo-Shop. Es wird nichts verkauft.</div>
     </div>
   </div>
   <div class="details"><div><h2>Der Volt Max</h2>
-    <p>Unser erfundener Wettkampfschuh für Strasse und Park: leicht, weich gedämpft und mit viel Schwung nach vorne. Gedacht für neutrales Abrollen.</p></div></div></div>`;
+    <p>Erfundener Wettkampfschuh für Strasse und Park, für neutrales Abrollen.</p></div></div></div>`;
 }
 $('#pdp').addEventListener('click',e=>{
   const z=e.target.closest('.size');
@@ -667,8 +652,8 @@ function renderStep(){
       :`<input class="field" id="qin" type="text" maxlength="120" value="${esc(v)}" placeholder="${q.ph}">`}
     ${q.mail?`<label class="consent"><input type="checkbox" id="ok"><span>Ich bin einverstanden, dass meine Antworten und meine E-Mail-Adresse für die persönliche Beratung verwendet und über den Formulardienst FormSubmit übermittelt werden.</span></label>`:''}
     <div class="err" id="qerr"></div></div>
-    <div class="qnav">${step?'<button type="button" class="back" id="qback">← Zurück</button>':'<a class="back" href="#top">← Zum Shop</a>'}
-    <button class="btn dark">${last?'Abschicken':'Weiter →'}</button></div>
+    <div class="qnav">${step?'<button type="button" class="back" id="qback">Zurück</button>':'<a class="back" href="#top">Zum Shop</a>'}
+    <button class="btn dark">${last?'Abschicken':'Weiter'}</button></div>
   </form></div>`;
   if(!q.o)$('#qin').focus({preventScroll:true});
 }
@@ -719,7 +704,7 @@ function renderCart(){
   $('#cartN').textContent=n;$('#cartN').classList.toggle('show',n>0);
   $('#subtotal').textContent=money(sum);
   const left=120-sum;
-  $('#shipTxt').innerHTML=left>0?`Noch <b>${money(left)}</b> bis zum gratis Versand`:'🎉 Du bekommst <b>gratis Versand</b>';
+  $('#shipTxt').innerHTML=left>0?`Noch <b>${money(left)}</b> bis zum gratis Versand`:'Du bekommst <b>gratis Versand</b>';
   $('#shipFill').style.width=Math.min(100,sum/120*100)+'%';
   $('#items').innerHTML=cart.length?cart.map((i,x)=>`
    <div class="item"><div class="thumb" style="--bg:${i.p.bg}">${pic(i.p)}</div>
@@ -735,9 +720,6 @@ renderCart();
 
 /* ---------- Misc ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-const an=$$('#ann span');let ai=0;setInterval(()=>{an[ai].classList.remove('on');ai=(ai+1)%an.length;an[ai].classList.add('on')},3600);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach(el=>io.observe(el));
 route();
 </script>
 </body>
