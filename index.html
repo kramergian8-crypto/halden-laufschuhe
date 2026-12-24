@@ -385,6 +385,11 @@ section{padding:56px 0}
 .x,.x:hover{transform:none;border-radius:0;box-shadow:none}
 footer{padding:32px 0}.fbottom{border:0;padding:0;opacity:.75}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero .hero-card img.photo{height:340px}.hero-text{padding:28px 18px}}
+.wait{text-align:center;padding:72px 32px}
+.wait .hint{margin-bottom:0}
+.wait .btn{margin-top:24px}
+.spin{width:56px;height:56px;margin:0 auto 28px;border:4px solid #ddd;border-top-color:#111;border-radius:50%;animation:turn .9s linear infinite!important}
+@keyframes turn{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -631,10 +636,15 @@ async function sendForm(){
   Q.filter(q=>!q.mail).forEach(q=>data[q.l]=answers[q.k]);
   data['Empfohlener Schuh']='Halden Volt Max';
   let state='error';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/'+BERATUNG_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    if(r.ok&&String((await r.json()).success)==='true')state='ok';
-  }catch(err){}
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),start=Date.now();
+  for(let n=0;n<3&&state!=='ok'&&answers===A;n++){
+    if(n)await wait(2500);
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+BERATUNG_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+      if(r.ok&&String((await r.json()).success)==='true')state='ok';
+    }catch(err){}
+  }
+  await wait(Math.max(0,2500-(Date.now()-start)));
   if(answers!==A)return;
   sendState=state;
   if(location.hash==='#umfrage')renderResult();
@@ -658,6 +668,12 @@ function renderStep(){
   if(!q.o)$('#qin').focus({preventScroll:true});
 }
 function renderResult(){
+  if(sendState!=='ok'){
+    $('#quiz').innerHTML=`<div class="wrap"><div class="qbox wait" role="status">${sendState==='busy'
+      ?'<div class="spin"></div><h2>Wir suchen deinen Schuh</h2><p class="hint">Das kann einen Moment gehen.</p>'
+      :'<h2>Das hat nicht geklappt</h2><p class="hint">Deine Antworten sind noch da.</p><button class="btn dark" id="retry">Nochmal abschicken</button>'}</div></div>`;
+    window.scrollTo({top:0,behavior:'instant'});return;
+  }
   const hints=[];
   if(A.wo==='Trail und Berge')hints.push('Der Volt Max ist für Strasse und Park gemacht, nicht für Trails.');
   if(A.fuss==='Knickt nach innen')hints.push('Er ist für Normalpronierer gedacht. Bei Überpronation schauen wir in der Beratung nach Alternativen.');
@@ -665,9 +681,7 @@ function renderResult(){
     <div class="stepno">Fertig</div><h2>Dein Schuh</h2>
     <div class="match"><div>${img(FOTO.voltmax,'Halden Volt Max',500)}</div><div><small>Halden</small><h3>Volt Max</h3><p>CHF 179</p><a class="btn dark" href="#voltmax" style="padding:11px 20px;font-size:14px">Schuh ansehen</a></div></div>
     ${hints.length?`<div class="note">${hints.join('<br>')}</div>`:''}
-    ${sendState==='busy'?'<p class="hint">Wird abgeschickt …</p>'
-     :sendState==='ok'?'<p class="hint"><b>✓ Abgeschickt.</b> Danke, wir melden uns mit deiner persönlichen Beratung.</p><div class="actions"><button class="back" id="again">Nochmal starten</button></div>'
-     :'<p class="hint"><b>Das Abschicken hat nicht geklappt.</b> Deine Antworten sind noch da.</p><div class="actions"><button class="btn volt" id="retry">Nochmal abschicken</button></div>'}
+    <p class="hint"><b>✓ Abgeschickt.</b> Danke, wir melden uns mit deiner persönlichen Beratung.</p><div class="actions"><button class="back" id="again">Nochmal starten</button></div>
   </div></div>`;
   window.scrollTo({top:0,behavior:'instant'});
 }
