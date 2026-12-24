@@ -316,6 +316,25 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
 .stage.art{display:grid;place-items:center;background:#fff6bf;cursor:default}
 .stage.art svg{width:94%}
 .match svg{width:100%}
+
+.card .img img.photo,.card:hover .img img.photo{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.card .img svg,.fav svg{}
+.tile{color:#fff;background:#222}
+.tile img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img.photo{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 40%,rgba(0,0,0,.6))}
+.tile h3,.tile small{z-index:2}
+.hero-card img.photo{width:100%;aspect-ratio:1/.78;object-fit:cover;display:block;border-radius:20px}
+.story .art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-img{padding:0;overflow:hidden}
+.m-img img.photo{width:100%;height:100%;object-fit:cover}
+.item .thumb img.photo{width:100%;height:100%;object-fit:cover}
+.stage.art{background:#f4f4f4}
+.stage.art img{width:100%;height:100%;object-fit:cover}
+.match img.photo{width:100%;border-radius:14px}
+.tech .tph{width:100%;height:190px;object-fit:cover;border-radius:12px;display:block;margin-bottom:20px}
+.teaser{background:linear-gradient(rgba(12,25,48,.72),rgba(12,25,48,.82)),url(https://images.pexels.com/photos/3763869/pexels-photo-3763869.jpeg?auto=compress&cs=tinysrgb&w=1600) center/cover}
+.fsmall{font-size:12px}
 </style>
 </head>
 <body>
@@ -402,9 +421,9 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
   <div class="wrap">
     <div class="sec-head reveal"><h2>Gebaut,<br>um zu tragen.</h2></div>
     <div class="tech reveal">
-      <div><b>+20%</b><h3>Voltfoam Zwischensohle</h3><p>Leichter Schaum mit hohem Energierücksprung – für Beine, die auch nach 30 km noch lachen.</p></div>
-      <div><b>3D</b><h3>Gestrickter Obermaterial</h3><p>Nahtlos, atmungsaktiv und genau da dehnbar, wo dein Fuss es braucht.</p></div>
-      <div><b>60</b><h3>Tage Probelaufen</h3><p>Passt nicht? Schick sie zurück. Auch nach hundert Kilometern. Wirklich.</p></div>
+      <div><img class="tph" src="https://images.pexels.com/photos/8454901/pexels-photo-8454901.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Laufsohle" loading="lazy"><b>+20%</b><h3>Voltfoam Zwischensohle</h3><p>Leichter Schaum mit hohem Energierücksprung – für Beine, die auch nach 30 km noch lachen.</p></div>
+      <div><img class="tph" src="https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Gestricktes Obermaterial" loading="lazy"><b>3D</b><h3>Gestrickter Obermaterial</h3><p>Nahtlos, atmungsaktiv und genau da dehnbar, wo dein Fuss es braucht.</p></div>
+      <div><img class="tph" src="https://images.pexels.com/photos/8456074/pexels-photo-8456074.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Schnürsenkel binden" loading="lazy"><b>60</b><h3>Tage Probelaufen</h3><p>Passt nicht? Schick sie zurück. Auch nach hundert Kilometern. Wirklich.</p></div>
     </div>
   </div>
 </section>
@@ -439,7 +458,7 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
       <div><h4>Halden</h4><ul><li>Über uns</li><li>Nachhaltigkeit</li><li>Karriere</li><li>Presse</li></ul></div>
       <div><h4>Community</h4><ul><li>Laufgruppen</li><li>Events</li><li>Instagram</li><li>Strava</li></ul></div>
     </div>
-    <div class="fbottom"><span>© 2026 HALDEN · erfundene Demo-Marke</span><span>Datenschutz · AGB · Cookies</span></div>
+    <div class="fbottom"><span>© 2026 HALDEN · erfundene Demo-Marke</span><span>Fotos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></span></div>
   </div>
 </footer>
 
@@ -454,26 +473,11 @@ body.quiz-open .hero,body.quiz-open .marquee,body.quiz-open section,body.quiz-op
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Schuh-Illustration (SVG, farbig anpassbar) ---------- */
-function shoe(c){
-  const id='g'+Math.random().toString(36).slice(2,7);
-  return `<svg viewBox="0 0 440 250" class="shoe" aria-hidden="true">
-  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>
-  <ellipse cx="220" cy="232" rx="175" ry="9" fill="rgba(0,0,0,.14)"/>
-  <path d="M30 192C40 212 56 222 92 224L236 224C318 224 392 208 414 164C422 188 398 212 352 222C316 230 280 228 232 228L90 230C54 230 32 214 30 192Z" fill="#14161c"/>
-  <path d="M42 150C60 144 76 152 110 154C180 160 250 144 300 142C350 139 392 142 414 152C424 176 398 200 358 211C320 222 280 221 224 219C170 218 130 224 88 224C52 222 28 206 28 180C28 165 33 154 42 150Z" fill="${c.sole}"/>
-  <path d="M34 188C80 208 130 196 214 196C306 198 376 190 414 162" stroke="${c.accent}" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M40 170C90 184 150 176 226 176C300 176 370 168 412 154" stroke="rgba(0,0,0,.09)" stroke-width="5" fill="none"/>
-  <path d="M42 154C34 122 38 86 56 60C66 50 78 54 88 66C102 82 128 82 146 68C154 58 162 44 176 46C192 48 198 66 216 78C250 102 292 107 332 112C382 119 416 132 414 154C392 146 350 142 300 144C250 146 180 162 110 156C80 154 56 150 42 154Z" fill="${c.upper}"/>
-  <path d="M56 60C66 50 78 54 88 66C102 82 128 82 146 68C140 90 108 100 84 86C70 76 62 68 56 60Z" fill="rgba(0,0,0,.38)"/>
-  <path d="M146 68C154 58 162 44 176 46C192 48 198 66 216 78L196 90C178 80 160 72 146 68Z" fill="${c.accent}"/>
-  <path d="M42 154C34 122 38 86 56 60C62 55 68 55 73 58C62 92 70 128 100 155C76 153 56 150 42 154Z" fill="${c.accent}"/>
-  <path d="M338 113C386 121 416 133 414 154C394 147 372 143 344 143C364 134 362 120 338 113Z" fill="rgba(0,0,0,.2)"/>
-  <path d="M94 126C150 150 214 92 344 130C270 122 190 172 94 126Z" fill="${c.accent}"/>
-  <g stroke="${c.lace}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M196 70L174 88"/><path d="M216 83L196 103"/><path d="M240 93L223 113"/><path d="M267 101L253 119"/><path d="M294 106L283 121"/></g>
-  <path d="M42 154C34 122 38 86 56 60C66 50 78 54 88 66C102 82 128 82 146 68C154 58 162 44 176 46C192 48 198 66 216 78C250 102 292 107 332 112C382 119 416 132 414 154C392 146 350 142 300 144C250 146 180 162 110 156C80 154 56 150 42 154Z" fill="url(#${id})"/>
-</svg>`;
-}
+/* ---------- Fotos (Pexels, frei nutzbar) ---------- */
+const foto=(id,w=800,h=w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
+const img=(id,alt,w,h)=>`<img class="photo" src="${foto(id,w,h)}" alt="${alt}" loading="lazy">`;
+const FOTO={voltmax:2529148,cirro:1464625,vanta:8454901,terra:8858124,cloud:4429104,pace:9207813,sprint:12659352,ridge:260044,drift:8456074};
+const pic=p=>img(FOTO[p.id],p.name);
 
 /* ---------- Daten ---------- */
 const P=[
@@ -496,18 +500,17 @@ const P=[
 ];
 const cap=s=>s;
 const money=n=>'CHF '+(Number.isInteger(n)?n:n.toFixed(2));
-const pic=(p,c)=>p.img?`<img class="photo" src="${p.img}" alt="${p.name}">`:shoe(p.col[c]);
 
 /* ---------- State ---------- */
 let cart=[],favs=new Set(),filter='all';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* ---------- Hero / Tiles / Story ---------- */
-$('#heroCard').insertAdjacentHTML('afterbegin',shoe({upper:'#ffd60a',accent:'#14161c',sole:'#fff',lace:'#14161c'}));
-$('#storyArt').innerHTML=shoe(P[1].col[1]);
+$('#heroCard').insertAdjacentHTML('afterbegin',img(FOTO.voltmax,'Halden Volt Max',1000,780));
+$('#storyArt').innerHTML=img(2526878,'Läuferfeld auf der Strasse',900,800);
 $('#mq').innerHTML=Array(2).fill('<span>Gratis Versand</span><span>60 Tage Probelaufen</span><span>Neu: Cirro 5</span><span>Klimaneutral geliefert</span><span>Laufen ist für alle</span>').join('');
-const tiles=[['Strasse','t1','Asphalt & Alltag',P[0]],['Trail','t2','Wald & Berg',P[2]],['Wettkampf','t3','Tempo & Bestzeit',P[1]],['Komfort','t4','Lang & weich',P[3]]];
-$('#tiles').innerHTML=tiles.map(t=>`<div class="tile ${t[1]}" data-f="${t[0]}"><h3>${t[0]}</h3>${shoe(t[3].col[0])}<small><span>${t[2]}</span><span>→</span></small></div>`).join('');
+const tiles=[['Strasse','t1','Asphalt & Alltag',3763869],['Trail','t2','Wald & Berg',8858124],['Wettkampf','t3','Tempo & Bestzeit',12659352],['Komfort','t4','Lang & weich',4429104]];
+$('#tiles').innerHTML=tiles.map(t=>`<div class="tile ${t[1]}" data-f="${t[0]}"><h3>${t[0]}</h3>${img(t[3],t[0],600,800)}<small><span>${t[2]}</span><span>→</span></small></div>`).join('');
 
 /* ---------- Grid ---------- */
 P.unshift({id:'voltmax',name:'Volt Max',brand:'Halden',cat:'Wettkampf',tag:'new',price:179,r:0,n:0,bg:'#fff6bf',
@@ -523,10 +526,10 @@ function renderGrid(){
   <div class="card" style="--bg:${p.bg};animation-delay:${i*60}ms" data-id="${p.id}">
     ${p.tag?`<span class="pill new">Neu</span>`:p.old?`<span class="pill sale">–${Math.round((1-p.price/p.old)*100)} %</span>`:''}
     <button class="fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favorit"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg></button>
-    <div class="img ${p.img?'has-photo':''}">${pic(p,0)}</div>
-    <span class="quick">${p.img?'Zum Produkt':'Schnellansicht'}</span>
+    <div class="img">${pic(p)}</div>
+    <span class="quick">${p.id==='voltmax'?'Zum Produkt':'Schnellansicht'}</span>
     <div class="info"><div class="cat">${p.brand?p.brand+' · ':''}${p.cat}</div><h3>${p.name}</h3>
-      <div class="dots">${p.col.map(c=>`<i style="background:${c.upper}"></i>`).join('')}</div>
+      
       <div class="price"><span class="now ${p.old?'sale':''}">${money(p.price)}</span>${p.old?`<s>${money(p.old)}</s>`:''}</div>
       <div class="stars">${p.n?`${stars(p.r)} (${p.n.toLocaleString('de-CH')})`:'Noch keine Bewertungen'}</div></div>
   </div>`).join('');
@@ -555,15 +558,13 @@ function openModal(id){
   const out=[39,47,49];
   $('#modal').innerHTML=`
   <button class="x" id="mx">×</button>
-  <div class="m-img" id="mimg" style="--bg:${cur.bg}">${shoe(cur.col[0])}</div>
+  <div class="m-img">${pic(cur)}</div>
   <div class="m-info">
     <span class="cat" style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">${cur.cat}${cur.tag?' · Neu':''}</span>
     <h2>${cur.name}</h2>
     <div class="price" style="font-size:22px"><span class="now ${cur.old?'sale':''}">${money(cur.price)}</span>${cur.old?`<s>${money(cur.old)}</s>`:''}</div>
     <p class="desc">${cur.desc}</p>
     <div class="specs"><div><b>${cur.spec[0]}</b>Gewicht</div><div><b>${cur.spec[1]}</b>Sprengung</div><div><b>${cur.spec[2]}</b>Dämpfung</div></div>
-    <h5>Farbe <span id="cname">${cur.col[0].n}</span></h5>
-    <div class="swatches">${cur.col.map((c,i)=>`<button class="sw ${i?'':'on'}" data-c="${i}" style="background:${c.upper}" aria-label="${c.n}"></button>`).join('')}</div>
     <h5>Grösse (EU) <span>Grössenberatung</span></h5>
     <div class="sizes">${sizes.map(s=>`<button class="size ${out.includes(s)?'out':''}" data-s="${s}">${s}</button>`).join('')}</div>
     <div class="err" id="err"></div>
@@ -571,7 +572,6 @@ function openModal(id){
   </div>`;
   show('#modal');
   $('#mx').onclick=closeAll;
-  $('#modal .swatches').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;ci=+b.dataset.c;$$('.sw').forEach(x=>x.classList.toggle('on',x===b));$('#cname').textContent=cur.col[ci].n;$('#mimg').innerHTML=shoe(cur.col[ci])};
   $('#modal .sizes').onclick=e=>{const b=e.target.closest('.size');if(!b)return;sz=+b.dataset.s;$$('.size').forEach(x=>x.classList.toggle('on',x===b));$('#err').textContent=''};
   $('#addBtn').onclick=()=>{
     if(!sz){$('#err').textContent='Bitte wähle zuerst deine Grösse.';return}
@@ -591,12 +591,11 @@ function renderPdp(){
   $('#pdp').innerHTML=`<div class="wrap">
   <div class="crumb"><a href="#shop">Laufschuhe</a> / Wettkampf / Halden Volt Max</div>
   <div class="pdp-grid">
-    <div class="stage art">${shoe(p.col[0])}</div>
+    <div class="stage art">${img(FOTO.voltmax,'Halden Volt Max',1100)}</div>
     <div class="buy">
       <div class="brand">Halden</div>
       <h1>Volt Max</h1>
       <div class="price"><span class="now">${money(p.price)}</span></div>
-      <h5>Farbe: <span>Gelb-Schwarz</span></h5>
       <h5>Grösse: <span id="szName">${size}</span></h5>
       <div class="sizes" id="pSizes">${euSizes.map(x=>`<button class="size ${x===size?'on':''}" data-s="${x}">${x}</button>`).join('')}</div>
       <button class="btn dark add" id="pAdd" style="margin-top:24px">In den Warenkorb</button>
@@ -682,7 +681,7 @@ function renderResult(){
   if(A.fuss==='Knickt nach innen')hints.push('Er ist für Normalpronierer gedacht. Bei Überpronation schauen wir in der Beratung nach Alternativen.');
   $('#quiz').innerHTML=`<div class="wrap"><div class="qbox qstep">
     <div class="stepno">Fertig</div><h2>Dein Schuh</h2>
-    <div class="match"><div>${shoe({upper:'#ffd60a',accent:'#14161c',sole:'#fff',lace:'#14161c'})}</div><div><small>Halden</small><h3>Volt Max</h3><p>CHF 179</p><a class="btn dark" href="#voltmax" style="padding:11px 20px;font-size:14px">Schuh ansehen</a></div></div>
+    <div class="match"><div>${img(FOTO.voltmax,'Halden Volt Max',500)}</div><div><small>Halden</small><h3>Volt Max</h3><p>CHF 179</p><a class="btn dark" href="#voltmax" style="padding:11px 20px;font-size:14px">Schuh ansehen</a></div></div>
     ${hints.length?`<div class="note">${hints.join('<br>')}</div>`:''}
     ${sendState==='busy'?'<p class="hint">Deine Beratungsanfrage wird gesendet …</p>'
      :sendState==='ok'?`<p class="hint">✓ Gesendet an <b>${esc(A.email)}</b> und an die Beratung. Schau auch im Spam-Ordner nach.</p><div class="actions"><button class="back" id="again">Nochmal starten</button></div>`
@@ -726,8 +725,8 @@ function renderCart(){
   $('#shipTxt').innerHTML=left>0?`Noch <b>${money(left)}</b> bis zum gratis Versand`:'🎉 Du bekommst <b>gratis Versand</b>';
   $('#shipFill').style.width=Math.min(100,sum/120*100)+'%';
   $('#items').innerHTML=cart.length?cart.map((i,x)=>`
-   <div class="item"><div class="thumb" style="--bg:${i.p.bg}">${pic(i.p,i.c)}</div>
-    <div style="flex:1"><h4>${i.p.name}</h4><small>${i.p.col[i.c].n} · EU ${i.s}</small>
+   <div class="item"><div class="thumb" style="--bg:${i.p.bg}">${pic(i.p)}</div>
+    <div style="flex:1"><h4>${i.p.name}</h4><small>EU ${i.s}</small>
      <div class="row"><div class="qty"><button data-d="-1" data-x="${x}">−</button><span>${i.q}</span><button data-d="1" data-x="${x}">+</button></div><b>${money(i.p.price*i.q)}</b></div></div></div>`).join('')
    :`<div class="empty"><b>Noch leer</b>Zeit, ein paar Kilometer einzukaufen.</div>`;
 }
