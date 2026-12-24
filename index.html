@@ -636,15 +636,19 @@ const FORM_FELD='entry.1421647178';
 async function sendForm(){
   const answers=A;sendState='busy';renderResult();
   const text=['Name: '+(answers.name||'–'),'E-Mail: '+answers.email].concat(Q.filter(q=>!q.mail).map(q=>q.l+': '+answers[q.k]),'Empfohlener Schuh: Halden Volt Max').join('\n');
-  let state='error';
-  try{
-    // no-cors: Google gibt keine lesbare Antwort, nur Netzwerkfehler sind erkennbar
-    await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM_FELD]:text})});
-    state='ok';
-  }catch(err){}
-  await new Promise(r=>setTimeout(r,600));
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),start=Date.now();
+  // Der Kreis dreht, bis die Anfrage durchgegangen ist. Ohne Verbindung wird weiter versucht.
+  for(;;){
+    if(answers!==A||location.hash!=='#umfrage')return;
+    try{
+      if(!navigator.onLine)throw new Error('offline');
+      await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM_FELD]:text})});
+      break;
+    }catch(err){await wait(3000)}
+  }
+  await wait(Math.max(0,2000-(Date.now()-start)));
   if(answers!==A)return;
-  sendState=state;
+  sendState='ok';
   if(location.hash==='#umfrage')renderResult();
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
