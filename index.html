@@ -630,21 +630,19 @@ const Q=[
  {k:'email',t:'Wie erreichen wir dich?',h:'Deine E-Mail-Adresse und, wenn du magst, dein Name.',l:'E-Mail',mail:true}
 ];
 let step=0,A={},sendState='';
+// Antworten landen unsichtbar in einem Google-Formular (ein Textfeld)
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScLSNguzz66cBqyah_Iiuz-R1L9BuliFbcW2ugSf8eT6gkQOw/formResponse';
+const FORM_FELD='entry.1421647178';
 async function sendForm(){
   const answers=A;sendState='busy';renderResult();
-  const data={_subject:'Neue Schuhberatung',_template:'table',_captcha:'false',_cc:answers.email,email:answers.email,Name:answers.name||'–'};
-  Q.filter(q=>!q.mail).forEach(q=>data[q.l]=answers[q.k]);
-  data['Empfohlener Schuh']='Halden Volt Max';
+  const text=['Name: '+(answers.name||'–'),'E-Mail: '+answers.email].concat(Q.filter(q=>!q.mail).map(q=>q.l+': '+answers[q.k]),'Empfohlener Schuh: Halden Volt Max').join('\n');
   let state='error';
-  const wait=ms=>new Promise(r=>setTimeout(r,ms)),start=Date.now();
-  for(let n=0;n<3&&state!=='ok'&&answers===A;n++){
-    if(n)await wait(2500);
-    try{
-      const r=await fetch('https://formsubmit.co/ajax/'+BERATUNG_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-      if(r.ok&&String((await r.json()).success)==='true')state='ok';
-    }catch(err){}
-  }
-  await wait(Math.max(0,2500-(Date.now()-start)));
+  try{
+    // no-cors: Google gibt keine lesbare Antwort, nur Netzwerkfehler sind erkennbar
+    await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM_FELD]:text})});
+    state='ok';
+  }catch(err){}
+  await new Promise(r=>setTimeout(r,600));
   if(answers!==A)return;
   sendState=state;
   if(location.hash==='#umfrage')renderResult();
@@ -660,7 +658,7 @@ function renderStep(){
     ${q.o?`<div class="choices">${q.o.map(o=>`<button type="button" class="choice ${v===o?'on':''}">${o}</button>`).join('')}</div>`
       :q.mail?`<div class="pair"><input class="field" id="qname" type="text" maxlength="60" autocomplete="name" value="${esc(A.name||'')}" placeholder="Name (freiwillig)" aria-label="Name"><input class="field" id="qin" type="email" maxlength="120" autocomplete="email" value="${esc(v)}" placeholder="du@beispiel.ch" aria-label="E-Mail-Adresse"></div>`
       :`<input class="field" id="qin" type="text" maxlength="120" value="${esc(v)}" placeholder="${q.ph}">`}
-    ${q.mail?`<label class="consent"><input type="checkbox" id="ok"><span>Ich bin einverstanden, dass meine Antworten und meine E-Mail-Adresse für die persönliche Beratung verwendet und über den Formulardienst FormSubmit übermittelt werden.</span></label>`:''}
+    ${q.mail?`<label class="consent"><input type="checkbox" id="ok"><span>Ich bin einverstanden, dass meine Antworten und meine E-Mail-Adresse für die persönliche Beratung verwendet und über Google Formulare gespeichert werden.</span></label>`:''}
     <div class="err" id="qerr"></div></div>
     <div class="qnav">${step?'<button type="button" class="back" id="qback">Zurück</button>':'<a class="back" href="#top">Zum Shop</a>'}
     <button class="btn dark">${last?'Abschicken':'Weiter'}</button></div>
